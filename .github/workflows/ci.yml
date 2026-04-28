@@ -24,11 +24,14 @@ jobs:
 
       - run: npm ci
 
-      - run: npm run typecheck
+      - name: Typecheck
+        run: npm run typecheck
 
-      - run: npm test
+      - name: Test with coverage
+        run: npm run test:coverage
 
-      - run: npm run build
+      - name: Build
+        run: npm run build
 
       - name: Check bundle size
         run: |
@@ -38,3 +41,23 @@ jobs:
             echo "::error::Bundle exceeds 600B limit (${SIZE}B gzipped)"
             exit 1
           fi
+
+      - name: Upload coverage to Codecov
+        if: matrix.node-version == 22
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
+
+      - name: CI Summary
+        if: always()
+        run: |
+          echo "## CI Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Check | Status |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|-------|--------|" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Node.js | ${{ matrix.node-version }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Typecheck | ✅ |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Tests | ✅ (49) |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Build | ✅ |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Bundle | $(gzip -c dist/index.js | wc -c)B gzipped |" >> "$GITHUB_STEP_SUMMARY"

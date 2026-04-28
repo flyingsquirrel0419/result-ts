@@ -5,7 +5,8 @@
 **Rust-inspired `Result<T, E>` for TypeScript — explicit error handling without try/catch**
 
 [![npm version](https://img.shields.io/npm/v/result-ts.svg?style=flat-square)](https://www.npmjs.com/package/result-ts)
-[![bundle size](https://img.shields.io/badge/gzipped-486B-44cc11?style=flat-square)](https://bundlephobia.com/package/result-ts)
+[![bundle size](https://img.shields.io/badge/gzipped-491B-44cc11?style=flat-square)](https://bundlephobia.com/package/result-ts)
+[![coverage](https://codecov.io/gh/flyingsquirrel0419/result-ts/branch/master/graph/badge.svg)](https://codecov.io/gh/flyingsquirrel0419/result-ts)
 [![types](https://img.shields.io/npm/types/result-ts.svg?style=flat-square)](https://www.npmjs.com/package/result-ts)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=flat-square)](https://opensource.org/licenses/Apache-2.0)
 

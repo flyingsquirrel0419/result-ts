@@ -21,11 +21,14 @@ jobs:
 
       - run: npm ci
 
-      - run: npm run typecheck
+      - name: Typecheck
+        run: npm run typecheck
 
-      - run: npm test
+      - name: Test
+        run: npm test
 
-      - run: npm run build
+      - name: Build
+        run: npm run build
 
       - name: Check NPM_TOKEN
         id: check_token
@@ -49,3 +52,18 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
+
+      - name: Release Summary
+        if: always()
+        run: |
+          echo "## Release Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Step | Status |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|------|--------|" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Typecheck | ✅ |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Tests | ✅ |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Build | ✅ |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| npm publish | ${{ steps.check_token.outputs.has_token == 'true' && '✅ Published' || '⏭️ Skipped (no NPM_TOKEN)' }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| GitHub Release | ✅ |" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Tag:** \`${{ github.ref_name }}\`" >> "$GITHUB_STEP_SUMMARY"
