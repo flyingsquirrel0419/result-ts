@@ -1,6 +1,6 @@
 {
   "name": "result-ts",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Rust-inspired Result<T, E> type for TypeScript — explicit error handling without try/catch",
   "license": "MIT",
   "type": "module",
