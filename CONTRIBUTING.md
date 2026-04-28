@@ -1,11 +1,11 @@
-# Contributing to tryok
+# Contributing to verdict-ts
 
 Thank you for your interest in contributing!
 
 ## Getting Started
 
 1. Fork the repo
-2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/tryok`
+2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/verdict-ts`
 3. Create a branch: `git checkout -b feature/your-feature-name`
 4. Make your changes (see Development Setup below)
 5. Push and open a Pull Request
@@ -48,7 +48,7 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/):
 
 ## Adding a New Function
 
-tryok has two layers: standalone functions and bound methods on Result objects.
+verdict-ts has two layers: standalone functions and bound methods on Result objects.
 
 1. Add the standalone function to `src/methods.ts` or `src/utils.ts`
 2. Add the method signature to `Ok<T>` and `Err<E>` interfaces in `src/types.ts`

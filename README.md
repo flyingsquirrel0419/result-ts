@@ -1,23 +1,23 @@
 <div align="center">
 
-# tryok
+# verdict-ts
 
 **Make fallible operations type-safe — Rust-inspired `Result<T, E>` for TypeScript**
 
-[![npm version](https://img.shields.io/npm/v/tryok.svg?style=flat-square)](https://www.npmjs.com/package/tryok)
-[![bundle size](https://img.shields.io/badge/gzipped-491B-44cc11?style=flat-square)](https://bundlephobia.com/package/tryok)
-[![coverage](https://codecov.io/gh/flyingsquirrel0419/tryok/branch/main/graph/badge.svg)](https://codecov.io/gh/flyingsquirrel0419/tryok)
+[![npm version](https://img.shields.io/npm/v/verdict-ts.svg?style=flat-square)](https://www.npmjs.com/package/verdict-ts)
+[![bundle size](https://img.shields.io/badge/gzipped-491B-44cc11?style=flat-square)](https://bundlephobia.com/package/verdict-ts)
+[![coverage](https://codecov.io/gh/flyingsquirrel0419/verdict-ts/branch/main/graph/badge.svg)](https://codecov.io/gh/flyingsquirrel0419/verdict-ts)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=flat-square)](https://opensource.org/licenses/Apache-2.0)
 
-[zero dependencies](https://npm.anvaka.com/#/view/2d/tryok) · 491 bytes gzipped · JSON-serializable · works everywhere
+[zero dependencies](https://npm.anvaka.com/#/view/2d/verdict-ts) · 491 bytes gzipped · JSON-serializable · works everywhere
 
 </div>
 
 ---
 
-## Why tryok?
+## Why verdict-ts?
 
-`try/catch` makes errors invisible in type signatures. You don't know a function can fail until it throws at runtime. tryok makes success and failure both explicit in the type system — the compiler enforces that you handle errors.
+`try/catch` makes errors invisible in type signatures. You don't know a function can fail until it throws at runtime. verdict-ts makes success and failure both explicit in the type system — the compiler enforces that you handle errors.
 
 ```typescript
 // Before: invisible failure
@@ -33,9 +33,9 @@ function parseJSON(input: string): Result<unknown> {
 
 No classes, no prototypes, no dependencies. Just plain objects: `{ ok: true, value }` or `{ ok: false, error }`. They serialize to JSON, survive `structuredClone`, and work in every runtime.
 
-## tryok vs result.ts
+## verdict-ts vs result.ts
 
-| | tryok | result.ts |
+| | verdict-ts | result.ts |
 |---|---|---|
 | **Bundle size** | 491B gzipped | ~3KB+ gzipped |
 | **Dependencies** | Zero | Zero |
@@ -49,7 +49,7 @@ No classes, no prototypes, no dependencies. Just plain objects: `{ ok: true, val
 | **Async support** | `tryAsync()` built-in | Separate `ResultAsync` class |
 | **Runtime overhead** | Near zero (plain objects + closures) | Class instantiation per Result |
 
-**When to pick tryok:** You want the smallest possible Result type that works everywhere — browsers, Edge, Deno, Bun — and serializes to JSON.
+**When to pick verdict-ts:** You want the smallest possible Result type that works everywhere — browsers, Edge, Deno, Bun — and serializes to JSON.
 
 **When to pick result.ts:** You want a full-featured Result toolkit with operators like `andThen`, `orElse`, `asyncMap`, and a richer API surface.
 
@@ -67,7 +67,7 @@ No classes, no prototypes, no dependencies. Just plain objects: `{ ok: true, val
 ## 🚀 Quick Start
 
 ```typescript
-import { ok, err, trySync, match } from "tryok";
+import { ok, err, trySync, match } from "verdict-ts";
 
 // Create results directly
 const user = ok({ name: "Alice", age: 30 });
@@ -87,22 +87,22 @@ const message = match(parsed, {
 
 ```bash
 # npm
-npm install tryok
+npm install verdict-ts
 
 # pnpm
-pnpm add tryok
+pnpm add verdict-ts
 
 # yarn
-yarn add tryok
+yarn add verdict-ts
 
 # bun
-bun add tryok
+bun add verdict-ts
 ```
 
 Deno via npm specifier:
 
 ```typescript
-import { ok, err } from "npm:tryok";
+import { ok, err } from "npm:verdict-ts";
 ```
 
 ## 📖 Usage
@@ -110,7 +110,7 @@ import { ok, err } from "npm:tryok";
 ### Creating Results
 
 ```typescript
-import { ok, err, trySync, tryAsync } from "tryok";
+import { ok, err, trySync, tryAsync } from "verdict-ts";
 
 // Direct construction
 const success = ok(42);           // Ok<number>
@@ -130,7 +130,7 @@ const response = await tryAsync(() => fetch("https://api.example.com/data"));
 ### Transforming Results
 
 ```typescript
-import { ok } from "tryok";
+import { ok } from "verdict-ts";
 
 const result = ok("hello");
 
@@ -150,7 +150,7 @@ const length = result.flatMap(s =>
 ### Extracting Values
 
 ```typescript
-import { ok, err, match } from "tryok";
+import { ok, err, match } from "verdict-ts";
 
 const result = ok(42);
 
@@ -172,7 +172,7 @@ const label = match(result, {
 Validate multiple fields at once:
 
 ```typescript
-import { ok, err, combine } from "tryok";
+import { ok, err, combine } from "verdict-ts";
 
 type FieldError = { field: string; reason: string };
 
@@ -204,7 +204,7 @@ const badFields = combine([
 ### Type Guards
 
 ```typescript
-import { isOk, isErr } from "tryok";
+import { isOk, isErr } from "verdict-ts";
 
 const result = someOperation();
 
@@ -224,7 +224,7 @@ Every method is also exported as a standalone function for optimal bundle sizes:
 result.map(fn).flatMap(fn2).unwrapOr(defaultValue);
 
 // Standalone functions (tree-shakeable)
-import { map, flatMap, unwrapOr } from "tryok";
+import { map, flatMap, unwrapOr } from "verdict-ts";
 unwrapOr(flatMap(map(result, fn), fn2), defaultValue);
 ```
 
