@@ -50,8 +50,8 @@ export function mapErr<T, E, F>(result: Result<T, E>, fn: (error: E) => F): Resu
  * flatMap(ok("hello"), s => ok(s.length))  // Ok<5>
  * flatMap(err(e), s => ok(s.length))       // Err (unchanged)
  */
-export function flatMap<T, U, E>(result: Result<T, E>, fn: (value: T) => Result<U, E>): Result<U, E> {
-  return result.ok ? fn(result.value) : result as unknown as Result<U, E>;
+export function flatMap<T, U, E, F = E>(result: Result<T, E>, fn: (value: T) => Result<U, F>): Result<U, E | F> {
+  return result.ok ? fn(result.value) : result as unknown as Result<U, E | F>;
 }
 
 /**

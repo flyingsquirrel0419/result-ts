@@ -98,6 +98,20 @@ describe("chaining", () => {
     expect(result).toBe(11);
   });
 
+  it("supports Ok.flatMap returning Err via method", () => {
+    const result = ok(5)
+      .flatMap((v) => v > 0 ? ok(v) : err(new Error("negative")));
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.value).toBe(5);
+  });
+
+  it("supports Ok.flatMap → Err transition via method", () => {
+    const result = ok(-1)
+      .flatMap((v) => v > 0 ? ok(v) : err(new Error("negative")));
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error.message).toBe("negative");
+  });
+
   it("supports method chaining on Err", () => {
     const result = err<number, string>("fail")
       .map((v) => v * 2)

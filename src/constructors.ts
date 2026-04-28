@@ -22,8 +22,8 @@ export function ok<T>(value: T): Ok<T> {
     mapErr<F>(fn: (e: never) => F) {
       return mapErr(result, fn);
     },
-    flatMap<U>(fn: (v: T) => Result<U, never>) {
-      return flatMap(result, fn);
+    flatMap<U, F = never>(fn: (v: T) => Result<U, F>): Result<U, F> {
+      return fn(value);
     },
     unwrap() {
       return unwrap(result);

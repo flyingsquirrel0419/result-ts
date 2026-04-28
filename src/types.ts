@@ -8,7 +8,7 @@ export interface Ok<T> {
   readonly value: T;
   map<U>(fn: (value: T) => U): Result<U, never>;
   mapErr<F>(fn: (error: never) => F): Result<T, F>;
-  flatMap<U>(fn: (value: T) => Result<U, never>): Result<U, never>;
+  flatMap<U, F = never>(fn: (value: T) => Result<U, F>): Result<U, F>;
   unwrap(): T;
   unwrapOr<U>(defaultValue: U): T | U;
   match<R>(cases: { ok: (value: T) => R; err: (error: never) => R }): R;

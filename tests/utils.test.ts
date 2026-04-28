@@ -40,6 +40,16 @@ describe("combine", () => {
     expect(mapped.ok).toBe(true);
     if (mapped.ok) expect(mapped.value).toBe(6);
   });
+
+  it("preserves tuple types for 2-element combine", () => {
+    const result = combine([ok(1), ok("hello")]);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      const [num, str] = result.value;
+      expect(num).toBe(1);
+      expect(str).toBe("hello");
+    }
+  });
 });
 
 describe("isOk", () => {

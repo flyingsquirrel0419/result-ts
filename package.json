@@ -1,6 +1,6 @@
 {
   "name": "result-ts",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Rust-inspired Result<T, E> type for TypeScript — explicit error handling without try/catch",
   "license": "MIT",
   "type": "module",
@@ -28,6 +28,9 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "keywords": [
     "result",
