@@ -1,24 +1,23 @@
 <div align="center">
 
-# result-ts
+# resultify
 
 **Rust-inspired `Result<T, E>` for TypeScript — explicit error handling without try/catch**
 
-[![npm version](https://img.shields.io/npm/v/result-ts.svg?style=flat-square)](https://www.npmjs.com/package/result-ts)
-[![bundle size](https://img.shields.io/badge/gzipped-491B-44cc11?style=flat-square)](https://bundlephobia.com/package/result-ts)
-[![coverage](https://codecov.io/gh/flyingsquirrel0419/result-ts/branch/master/graph/badge.svg)](https://codecov.io/gh/flyingsquirrel0419/result-ts)
-[![types](https://img.shields.io/npm/types/result-ts.svg?style=flat-square)](https://www.npmjs.com/package/result-ts)
+[![npm version](https://img.shields.io/npm/v/resultify.svg?style=flat-square)](https://www.npmjs.com/package/resultify)
+[![bundle size](https://img.shields.io/badge/gzipped-491B-44cc11?style=flat-square)](https://bundlephobia.com/package/resultify)
+[![coverage](https://codecov.io/gh/flyingsquirrel0419/resultify/branch/main/graph/badge.svg)](https://codecov.io/gh/flyingsquirrel0419/resultify)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=flat-square)](https://opensource.org/licenses/Apache-2.0)
 
-[zero dependencies](https://npm.anvaka.com/#/view/2d/result-ts) · 486 bytes gzipped · JSON-serializable · works everywhere
+[zero dependencies](https://npm.anvaka.com/#/view/2d/resultify) · 491 bytes gzipped · JSON-serializable · works everywhere
 
 </div>
 
 ---
 
-## Why result-ts?
+## Why resultify?
 
-`try/catch` makes errors invisible in type signatures. You don't know a function can fail until it throws at runtime. `result-ts` makes success and failure both explicit in the type system — the compiler enforces that you handle errors.
+`try/catch` makes errors invisible in type signatures. You don't know a function can fail until it throws at runtime. resultify makes success and failure both explicit in the type system — the compiler enforces that you handle errors.
 
 ```typescript
 // Before: invisible failure
@@ -34,21 +33,41 @@ function parseJSON(input: string): Result<unknown> {
 
 No classes, no prototypes, no dependencies. Just plain objects: `{ ok: true, value }` or `{ ok: false, error }`. They serialize to JSON, survive `structuredClone`, and work in every runtime.
 
+## resultify vs result.ts
+
+| | resultify | result.ts |
+|---|---|---|
+| **Bundle size** | 491B gzipped | ~3KB+ gzipped |
+| **Dependencies** | Zero | Zero |
+| **Implementation** | Plain objects, no classes | Class-based |
+| **JSON serialization** | ✅ `JSON.stringify(result)` works | ❌ Class instances don't serialize |
+| **structuredClone** | ✅ Works | ❌ Class instances fail |
+| **Method chaining** | ✅ `.map().flatMap().unwrapOr()` | ✅ |
+| **Standalone functions** | ✅ `map(r, fn)` for tree-shaking | ❌ Methods only |
+| **Error type default** | `Result<T>` → `Result<T, Error>` | `Result<T, unknown>` |
+| **Tuple combine** | ✅ `combine([ok(1), ok("x")])` preserves types | ❌ Arrays only |
+| **Async support** | `tryAsync()` built-in | Separate `ResultAsync` class |
+| **Runtime overhead** | Near zero (plain objects + closures) | Class instantiation per Result |
+
+**When to pick resultify:** You want the smallest possible Result type that works everywhere — browsers, Edge, Deno, Bun — and serializes to JSON.
+
+**When to pick result.ts:** You want a full-featured Result toolkit with operators like `andThen`, `orElse`, `asyncMap`, and a richer API surface.
+
 ## ✨ Features
 
 - **Discriminated union** — `result.ok` narrows the type, no `instanceof` needed
 - **Method chaining** — `result.map(fn).flatMap(fn2).unwrapOr(default)`
 - **Standalone functions** — `map(result, fn)` for tree-shaking
 - **Async support** — `tryAsync()` wraps Promises safely
-- **Combine results** — `combine([r1, r2, r3])` validates in bulk
+- **Combine results** — `combine([r1, r2, r3])` validates in bulk with tuple preservation
 - **Zero dependencies** — nothing in `node_modules` except dev tools
-- **486 bytes gzipped** — smaller than this README
+- **491 bytes gzipped** — smaller than this README
 - **Universal** — Node.js, Bun, Deno, Cloudflare Workers, browsers
 
 ## 🚀 Quick Start
 
 ```typescript
-import { ok, err, trySync, match } from "result-ts";
+import { ok, err, trySync, match } from "resultify";
 
 // Create results directly
 const user = ok({ name: "Alice", age: 30 });
@@ -68,22 +87,22 @@ const message = match(parsed, {
 
 ```bash
 # npm
-npm install result-ts
+npm install resultify
 
 # pnpm
-pnpm add result-ts
+pnpm add resultify
 
 # yarn
-yarn add result-ts
+yarn add resultify
 
 # bun
-bun add result-ts
+bun add resultify
 ```
 
 Deno via npm specifier:
 
 ```typescript
-import { ok, err } from "npm:result-ts";
+import { ok, err } from "npm:resultify";
 ```
 
 ## 📖 Usage
@@ -91,7 +110,7 @@ import { ok, err } from "npm:result-ts";
 ### Creating Results
 
 ```typescript
-import { ok, err, trySync, tryAsync } from "result-ts";
+import { ok, err, trySync, tryAsync } from "resultify";
 
 // Direct construction
 const success = ok(42);           // Ok<number>
@@ -111,7 +130,7 @@ const response = await tryAsync(() => fetch("https://api.example.com/data"));
 ### Transforming Results
 
 ```typescript
-import { ok } from "result-ts";
+import { ok } from "resultify";
 
 const result = ok("hello");
 
@@ -131,7 +150,7 @@ const length = result.flatMap(s =>
 ### Extracting Values
 
 ```typescript
-import { ok, err, match } from "result-ts";
+import { ok, err, match } from "resultify";
 
 const result = ok(42);
 
@@ -153,7 +172,7 @@ const label = match(result, {
 Validate multiple fields at once:
 
 ```typescript
-import { ok, err, combine } from "result-ts";
+import { ok, err, combine } from "resultify";
 
 type FieldError = { field: string; reason: string };
 
@@ -173,7 +192,7 @@ const fields = combine([
   validateName("Alice"),
   validateAge(30),
 ]);
-// Ok<["Alice", 30]>
+// Ok<["Alice", 30]> — tuple types preserved
 
 const badFields = combine([
   validateName(""),
@@ -185,7 +204,7 @@ const badFields = combine([
 ### Type Guards
 
 ```typescript
-import { isOk, isErr } from "result-ts";
+import { isOk, isErr } from "resultify";
 
 const result = someOperation();
 
@@ -205,7 +224,7 @@ Every method is also exported as a standalone function for optimal bundle sizes:
 result.map(fn).flatMap(fn2).unwrapOr(defaultValue);
 
 // Standalone functions (tree-shakeable)
-import { map, flatMap, unwrapOr } from "result-ts";
+import { map, flatMap, unwrapOr } from "resultify";
 unwrapOr(flatMap(map(result, fn), fn2), defaultValue);
 ```
 

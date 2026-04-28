@@ -1,5 +1,5 @@
 {
-  "name": "result-ts",
+  "name": "resultify",
   "version": "1.0.0",
   "description": "Rust-inspired Result<T, E> type for TypeScript — explicit error handling without try/catch",
   "license": "Apache-2.0",

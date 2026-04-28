@@ -10,10 +10,10 @@
 
 **Do not report security vulnerabilities through GitHub Issues.**
 
-If you discover a security vulnerability in result-ts:
+If you discover a security vulnerability in resultify:
 
 1. **Open a GitHub Security Advisory (preferred):**
-   [github.com/flyingsquirrel0419/result-ts/security/advisories/new](https://github.com/flyingsquirrel0419/result-ts/security/advisories/new)
+   [github.com/flyingsquirrel0419/resultify/security/advisories/new](https://github.com/flyingsquirrel0419/resultify/security/advisories/new)
 
 2. **Include:**
    - Type of vulnerability
@@ -27,7 +27,7 @@ If you discover a security vulnerability in result-ts:
 
 ## Security Model
 
-result-ts is a **zero-dependency type-level library** with these security properties:
+resultify is a **zero-dependency type-level library** with these security properties:
 
 - **Zero runtime dependencies** — no supply chain attack surface, nothing to audit
 - **No network access** — pure computation, no HTTP requests or phone-home calls
