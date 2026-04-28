@@ -22,12 +22,15 @@ jobs:
       - run: npm ci
 
       - name: Typecheck
+        id: typecheck
         run: npm run typecheck
 
       - name: Test
+        id: test
         run: npm test
 
       - name: Build
+        id: build
         run: npm run build
 
       - name: Check NPM_TOKEN
@@ -43,12 +46,15 @@ jobs:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Publish to npm
+        id: publish
         if: steps.check_token.outputs.has_token == 'true'
         run: npm publish --access public
+        continue-on-error: true
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Create GitHub Release
+        id: gh_release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
@@ -56,14 +62,21 @@ jobs:
       - name: Release Summary
         if: always()
         run: |
+          mark() {
+            if [ "$1" = "success" ]; then printf "✅"; elif [ "$1" = "failure" ]; then printf "❌"; else printf "⏭️ Skipped"; fi
+          }
           echo "## Release Summary" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "| Step | Status |" >> "$GITHUB_STEP_SUMMARY"
           echo "|------|--------|" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Typecheck | ✅ |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Tests | ✅ |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Build | ✅ |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| npm publish | ${{ steps.check_token.outputs.has_token == 'true' && '✅ Published' || '⏭️ Skipped (no NPM_TOKEN)' }} |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| GitHub Release | ✅ |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Typecheck | $(mark '${{ steps.typecheck.outcome }}') |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Tests | $(mark '${{ steps.test.outcome }}') |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Build | $(mark '${{ steps.build.outcome }}') |" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ steps.check_token.outputs.has_token }}" = "true" ]; then
+            echo "| npm publish | $(mark '${{ steps.publish.outcome }}') |" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "| npm publish | ⏭️ Skipped (no NPM_TOKEN) |" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "| GitHub Release | $(mark '${{ steps.gh_release.outcome }}') |" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "**Tag:** \`${{ github.ref_name }}\`" >> "$GITHUB_STEP_SUMMARY"
