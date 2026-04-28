@@ -46,7 +46,7 @@ jobs:
         if: matrix.node-version == 22
         uses: codecov/codecov-action@v5
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
           fail_ci_if_error: false
 
       - name: CI Summary
