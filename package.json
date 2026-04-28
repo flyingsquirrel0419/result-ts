@@ -1,5 +1,5 @@
 {
-  "name": "tryok",
+  "name": "@flyingsquirrel0419/tryok",
   "version": "1.0.0",
   "description": "Rust-inspired Result<T, E> for TypeScript — make fallible operations type-safe",
   "license": "Apache-2.0",

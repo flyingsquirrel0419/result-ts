@@ -51,7 +51,7 @@ jobs:
       - name: Publish to npm
         id: publish
         if: steps.check_token.outputs.has_token == 'true'
-        run: npm publish --access public
+        run: npm publish --access=public
         continue-on-error: true
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
