@@ -1,7 +1,7 @@
 {
-  "name": "resultify",
+  "name": "tryok",
   "version": "1.0.0",
-  "description": "Rust-inspired Result<T, E> type for TypeScript — explicit error handling without try/catch",
+  "description": "Rust-inspired Result<T, E> for TypeScript — make fallible operations type-safe",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.cjs",
