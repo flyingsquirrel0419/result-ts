@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
-    branches: [main]
+    branches: [main, master]
 
 jobs:
   ci:
@@ -32,5 +32,9 @@ jobs:
 
       - name: Check bundle size
         run: |
-          SIZE=$(stat -f%z dist/index.js 2>/dev/null || stat -c%s dist/index.js 2>/dev/null || echo 0)
-          echo "Bundle size: ${SIZE} bytes"
+          SIZE=$(gzip -c dist/index.js | wc -c)
+          echo "Bundle size (gzipped): ${SIZE} bytes"
+          if [ "$SIZE" -gt 600 ]; then
+            echo "::error::Bundle exceeds 600B limit (${SIZE}B gzipped)"
+            exit 1
+          fi

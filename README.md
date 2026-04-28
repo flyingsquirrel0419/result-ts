@@ -7,7 +7,7 @@
 [![npm version](https://img.shields.io/npm/v/result-ts.svg?style=flat-square)](https://www.npmjs.com/package/result-ts)
 [![bundle size](https://img.shields.io/badge/gzipped-486B-44cc11?style=flat-square)](https://bundlephobia.com/package/result-ts)
 [![types](https://img.shields.io/npm/types/result-ts.svg?style=flat-square)](https://www.npmjs.com/package/result-ts)
-[![license](https://img.shields.io/npm/l/result-ts.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+[![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=flat-square)](https://opensource.org/licenses/Apache-2.0)
 
 [zero dependencies](https://npm.anvaka.com/#/view/2d/result-ts) · 486 bytes gzipped · JSON-serializable · works everywhere
 
@@ -267,4 +267,4 @@ npm run build     # build ESM + CJS + declarations
 
 ## 📄 License
 
-MIT
+[Apache-2.0](https://opensource.org/licenses/Apache-2.0)

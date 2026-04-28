@@ -2,7 +2,7 @@
   "name": "result-ts",
   "version": "1.0.0",
   "description": "Rust-inspired Result<T, E> type for TypeScript — explicit error handling without try/catch",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
